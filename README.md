@@ -17,7 +17,10 @@ A high-performance, multi-threaded CLI application built with Java Socket progra
 - **Language:** Java 17+
 - **API:** Java Networking (java.net.*), Java IO (java.io.*)
 - **Concurrency:** Java Multithreading (Threads & Runnable)
-- **Data Structures:** HashMap (User registry), List (Message history), Set (Socket management)
+- **Data Structures:**
+  - `HashMap<String, PrintWriter>`: Used as a thread-safe user registry (`clientMap`) for mapping nicknames to output streams, enabling fast lookups for private messaging and broadcasting.
+  - `Collections.synchronizedList<String>`: Manages the `messageHistory` to store the last 10 messages, ensuring thread-safe access when multiple clients join or message simultaneously.
+  - `ArrayList<String>`: Used for managing the banned words list and dynamic user lists.
 
 ## 📋 Commands
 
@@ -29,7 +32,6 @@ The application acts as a CLI tool with the following commands:
 | `java App connect` | Launches a new client instance to connect to the server. |
 | `/list` | (Client-side) Displays all currently online users. |
 | `@name <msg>` | (Client-side) Sends a private message to a specific user. |
-| `exit` | (Client-side) Disconnects safely from the server. |
 
 ## ⚙️ How It Works
 
